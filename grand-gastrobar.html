@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAND gastrobar — Уральск</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Manrope:wght@400;500;600;700;800&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#15110E;
+    --smoke:#211A15;
+    --smoke-2:#2A2119;
+    --ember:#C1622B;
+    --ember-bright:#E8813F;
+    --gold:#C9A468;
+    --cream:#EFE6D8;
+    --ash:#93887A;
+    --line:#3A2F26;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--charcoal);
+    color:var(--cream);
+    font-family:'Manrope',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Yeseva One',serif;font-weight:400;}
+  .mono{font-family:'PT Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'PT Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:.72rem;
+    color:var(--ember-bright);
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(21,17,14,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    max-width:1100px;margin:0 auto;padding:16px 24px;
+  }
+  .logo{font-family:'Yeseva One',serif;font-size:1.25rem;letter-spacing:.02em;}
+  .logo span{color:var(--ember-bright);}
+  .nav-links{display:flex;gap:28px;align-items:center;}
+  .nav-links a{font-size:.88rem;color:var(--ash);transition:color .2s;}
+  .nav-links a:hover{color:var(--cream);}
+  .nav-cta{
+    font-family:'PT Mono',monospace;font-size:.82rem;
+    border:1px solid var(--ember);color:var(--ember-bright)!important;
+    padding:8px 16px;border-radius:var(--radius);
+    transition:background .2s,color .2s;
+  }
+  .nav-cta:hover{background:var(--ember);color:var(--charcoal)!important;}
+  .burger{display:none;background:none;border:none;color:var(--cream);font-size:1.5rem;cursor:pointer;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:120px 24px 60px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(193,98,43,.35), transparent 70%),
+      var(--charcoal);
+  }
+  .ember-field{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  .ember-particle{
+    position:absolute;bottom:-10px;
+    width:4px;height:4px;border-radius:50%;
+    background:var(--ember-bright);
+    box-shadow:0 0 8px 2px rgba(232,129,63,.8);
+    animation:rise linear infinite;
+    opacity:0;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0);opacity:0;}
+    10%{opacity:.9;}
+    90%{opacity:.4;}
+    100%{transform:translateY(-90vh) translateX(var(--drift,20px));opacity:0;}
+  }
+  .hero-eyebrow{margin-bottom:22px;}
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,5.2rem);
+    line-height:1;
+    color:var(--cream);
+    text-shadow:0 0 60px rgba(193,98,43,.25);
+  }
+  .hero h1 em{font-style:normal;color:var(--ember-bright);}
+  .hero p.tag{
+    max-width:520px;margin:24px auto 0;
+    color:var(--ash);font-size:1.05rem;
+  }
+  .hero-meta{
+    margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+    font-family:'PT Mono',monospace;font-size:.78rem;color:var(--gold);
+  }
+  .hero-meta span{
+    border:1px solid var(--line);padding:8px 14px;border-radius:var(--radius);
+    background:rgba(255,255,255,.02);
+  }
+  .hero-ctas{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+  .btn{
+    display:inline-block;padding:14px 28px;border-radius:var(--radius);
+    font-family:'PT Mono',monospace;font-size:.85rem;letter-spacing:.03em;
+    transition:transform .2s,background .2s,color .2s;
+  }
+  .btn-primary{background:var(--ember);color:var(--charcoal);}
+  .btn-primary:hover{background:var(--ember-bright);transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line);color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+
+  /* ===== SECTION BASE ===== */
+  section{padding:100px 0;}
+  .section-head{margin-bottom:48px;text-align:center;}
+  .section-head h2{font-size:clamp(2rem,4vw,2.8rem);margin-top:10px;}
+  .section-head p{color:var(--ash);max-width:560px;margin:14px auto 0;}
+  .divider{
+    width:60px;height:1px;background:var(--ember);margin:0 auto;
+  }
+
+  /* ===== ATMOSPHERE ===== */
+  .atmosphere{background:var(--smoke);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .feature-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .feature{background:var(--smoke);padding:36px 28px;}
+  .feature .num{font-family:'PT Mono',monospace;color:var(--ember-bright);font-size:.8rem;}
+  .feature h3{font-size:1.15rem;margin:14px 0 10px;color:var(--cream);}
+  .feature p{color:var(--ash);font-size:.92rem;}
+
+  /* ===== MENU ===== */
+  .menu-tabs{
+    display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;margin-bottom:36px;
+    border-bottom:1px solid var(--line);
+    scrollbar-width:thin;
+  }
+  .menu-tabs::-webkit-scrollbar{height:4px;}
+  .menu-tabs::-webkit-scrollbar-thumb{background:var(--line);}
+  .tab-btn{
+    white-space:nowrap;font-family:'PT Mono',monospace;font-size:.82rem;
+    padding:10px 18px;color:var(--ash);border:1px solid var(--line);
+    border-radius:var(--radius);background:transparent;cursor:pointer;
+    transition:all .2s;
+  }
+  .tab-btn.active,.tab-btn:hover{color:var(--charcoal);background:var(--gold);border-color:var(--gold);}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;}
+  @media(max-width:720px){.menu-grid{grid-template-columns:1fr;}}
+  .menu-item{
+    display:flex;align-items:baseline;gap:8px;
+    padding:16px 0;border-bottom:1px dashed var(--line);
+  }
+  .menu-item .name{flex:none;color:var(--cream);font-size:.98rem;}
+  .menu-item .name .variant{color:var(--ash);font-size:.85rem;}
+  .menu-item .leader{flex:1;border-bottom:1px dotted var(--ash);opacity:.35;transform:translateY(-4px);}
+  .menu-item .price{flex:none;font-family:'PT Mono',monospace;color:var(--gold);font-size:.92rem;}
+  .menu-panel{display:none;}
+  .menu-panel.active{display:block;animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  /* ===== REVIEWS ===== */
+  .reviews{background:var(--smoke);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .review-card{
+    background:var(--charcoal);border:1px solid var(--line);padding:30px;border-radius:var(--radius);
+  }
+  .review-card .quote-mark{color:var(--ember);font-family:'Yeseva One',serif;font-size:2rem;line-height:1;}
+  .review-card p{color:var(--ash);font-size:.94rem;margin:14px 0 18px;}
+  .review-card .who{font-family:'PT Mono',monospace;font-size:.8rem;color:var(--gold);}
+
+  /* ===== CONTACT ===== */
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start;}
+  @media(max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+  .info-row{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);}
+  .info-row .label{color:var(--ash);font-size:.85rem;font-family:'PT Mono',monospace;}
+  .info-row .value{color:var(--cream);text-align:right;}
+  .info-row .value a:hover{color:var(--ember-bright);}
+  .map-box{
+    border:1px solid var(--line);padding:40px 30px;border-radius:var(--radius);
+    background:radial-gradient(circle at 30% 20%, rgba(193,98,43,.15), transparent 60%), var(--smoke);
+  }
+  .map-box h3{margin-bottom:16px;}
+  .map-box p{color:var(--ash);margin-bottom:24px;}
+
+  footer{
+    padding:40px 24px;text-align:center;color:var(--ash);
+    font-family:'PT Mono',monospace;font-size:.78rem;border-top:1px solid var(--line);
+  }
+  footer a{color:var(--gold);}
+
+  @media(max-width:720px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ember-particle{animation:none;display:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">GRAND <span>gastrobar</span></a>
+    <div class="nav-links">
+      <a href="#menu">Меню</a>
+      <a href="#atmosphere">Атмосфера</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
+    </div>
+    <a href="tel:+77712170744" class="nav-cta">+7 771 217 0744</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="ember-field" id="emberField"></div>
+  <div class="eyebrow hero-eyebrow">Уральск · Шолохова 36</div>
+  <h1>GRAND <em>gastrobar</em></h1>
+  <p class="tag">Хоспер, открытый огонь и паназиатские мотивы в одном зале. Стейки на углях, карри, суши-бар настроения — и тёплый свет весь вечер.</p>
+  <div class="hero-meta">
+    <span>08:00 — 00:00</span>
+    <span>Завтраки 08:00–13:00</span>
+    <span>Бизнес-ланч 12:00–15:00</span>
+    <span>Живая музыка 20:00–22:00</span>
+  </div>
+  <div class="hero-ctas">
+    <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+    <a href="tel:+77712170744" class="btn btn-ghost">Забронировать стол</a>
+  </div>
+</section>
+
+<section class="atmosphere" id="atmosphere">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Место</div>
+      <h2>Атмосфера GRAND</h2>
+      <p>Открытая кухня, тепаньяки и VIP-зал — ресторан устроен так, чтобы огонь и подача были частью вечера, а не просто кухней за стеной.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="num">01</div>
+        <h3>Открытая кухня</h3>
+        <p>Видно, как готовят каждое блюдо — от карри до стейка на хоспере.</p>
+      </div>
+      <div class="feature">
+        <div class="num">02</div>
+        <h3>VIP Room &amp; Teppanyaki</h3>
+        <p>Отдельный зал для приватного ужина и подачи с теппан-гриля.</p>
+      </div>
+      <div class="feature">
+        <div class="num">03</div>
+        <h3>Живая музыка</h3>
+        <p>Живое исполнение каждый вечер с 20:00 до 22:00.</p>
+      </div>
+      <div class="feature">
+        <div class="num">04</div>
+        <h3>Завтраки и бизнес-ланч</h3>
+        <p>Завтраки с 08:00 до 13:00, бизнес-ланч с 12:00 до 15:00 — можно заглянуть и в будний день.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Меню</div>
+      <h2>Что подаём</h2>
+      <p>Полное меню GRAND — от хоспера и шашлыков до пасты, супов и десертов.</p>
+    </div>
+    <div class="menu-tabs" id="menuTabs"></div>
+    <div id="menuPanels"></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Отзывы</div>
+      <h2>Что говорят гости</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="quote-mark">“</div>
+        <p>Всё очень понравилось. Обслуживала девушка по имени Алия — вежливая, доброжелательная, всегда с улыбкой. Всё подали вовремя, атмосфера уютная и тёплая — вечер прошёл замечательно.</p>
+        <div class="who">Гость ресторана</div>
+      </div>
+      <div class="review-card">
+        <div class="quote-mark">“</div>
+        <p>Были впервые — кухня и бар на высшем уровне, обслуживание супер. Спасибо Амиру!</p>
+        <div class="who">Гость ресторана</div>
+      </div>
+      <div class="review-card">
+        <div class="quote-mark">“</div>
+        <p>Вкусно и быстро, персонал внимательный и заботливый. Пока ждали заказ — предложили дочке порисовать.</p>
+        <div class="who">Гость с ребёнком</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Контакты</div>
+      <h2>Где нас найти</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-row"><span class="label">АДРЕС</span><span class="value">г. Уральск, ул. Шолохова 36</span></div>
+        <div class="info-row"><span class="label">БРОНИРОВАНИЕ</span><span class="value"><a href="tel:+77712170744">+7 771 217 0744</a></span></div>
+        <div class="info-row"><span class="label">ДОСТАВКА</span><span class="value"><a href="tel:+77055237738">+7 705 523 77 38</a></span></div>
+        <div class="info-row"><span class="label">ЧАСЫ РАБОТЫ</span><span class="value">08:00 — 00:00, ежедневно</span></div>
+        <div class="info-row"><span class="label">ЗАВТРАКИ</span><span class="value">08:00 — 13:00</span></div>
+        <div class="info-row"><span class="label">БИЗНЕС-ЛАНЧ</span><span class="value">12:00 — 15:00</span></div>
+        <div class="info-row"><span class="label">ЖИВАЯ МУЗЫКА</span><span class="value">20:00 — 22:00</span></div>
+      </div>
+      <div class="map-box">
+        <h3>Как добраться</h3>
+        <p>Ресторан находится на Шолохова 36. Проложите маршрут в 2GIS — там же можно посмотреть фото и отзывы.</p>
+        <a href="https://2gis.kz/uralsk/geo/70000001043495225" target="_blank" rel="noopener" class="btn btn-primary">Открыть в 2GIS</a>
+        <div style="margin-top:14px;">
+          <a href="tel:+77712170744" class="btn btn-ghost">Позвонить нам</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  GRAND gastrobar · Шолохова 36, Уральск · <a href="tel:+77712170744">+7 771 217 0744</a>
+</footer>
+
+<script>
+const MENU = [
+  { id:'hot', label:'Горячее', items:[
+    ['Зеленое карри с курицей и брокколи','3550 тг'],
+    ['Желтое карри с морепродуктами','4500 тг'],
+    ['Филе утки с ананасом и соусом из черной смородины','3300 тг'],
+    ['Перепелка с пастой птитим','5400 тг'],
+    ['Лосось с соусом из сыворотки и маринованными овощами','4350 тг'],
+    ['Судак с мятным бакалао','3900 тг'],
+    ['Лосось терияки, грибы гриль, рис припущенный','4300 тг'],
+    ['Мясо в паназиатском стиле','5500 тг'],
+    ['Лопатка ягненка с картофельно-шпинатным пюре','5500 тг'],
+    ['Курица в кисло-сладком соусе','2400 тг'],
+    ['Бифштекс из говядины','3500 тг'],
+    ['Ребра говяжьи','5590 тг'],
+    ['Оссобуко из говядины','4100 тг'],
+    ['Шницель из курицы','2600 тг'],
+    ['Гедза курица с креветкой / говядина с креветкой','1990 тг'],
+    ['Дим сам курица с креветкой','1990 тг'],
+  ]},
+  { id:'hosper', label:'Хоспер', items:[
+    ['Стейк local','6700 тг'],
+    ['Стейк choice (100 г)','2990 тг'],
+    ['Стейк prime (100 г)','7990 тг'],
+    ['Семга','6700 тг'],
+    ['Сибас','6200 тг'],
+    ['Дорадо','6200 тг'],
+    ['Стейк из баранины','4000 тг'],
+    ['Филе миньон','6800 тг'],
+    ['Мозговые косточки','2800 тг'],
+  ]},
+  { id:'shashlik', label:'Шашлыки', items:[
+    ['Куриный','2300 тг'],
+    ['Говядина','4100 тг'],
+    ['Антрекот баранины','3200 тг'],
+    ['Кебаб','3550 тг'],
+    ['Мякоть баранины','3300 тг'],
+  ]},
+  { id:'sides', label:'Гарниры', items:[
+    ['Овощи гриль','1490 тг'],
+    ['Дольки','1500 тг'],
+    ['Грибы гриль','1400 тг'],
+    ['Фри','900 тг'],
+    ['Брокколи гриль','2550 тг'],
+    ['Рис','890 тг'],
+    ['Жареный картофель','990 тг'],
+    ['Рис со шпинатом','2200 тг'],
+  ]},
+  { id:'pizza', label:'Пицца', items:[
+    ['Маргарита','2990 тг'],
+    ['Болоньеза','4400 тг'],
+    ['Аль сальмоне','4500 тг'],
+    ['Пепперони','3890 тг'],
+    ['4 сыра','3100 тг'],
+    ['С ветчиной и грибами','3100 тг'],
+    ['Диабло','3800 тг'],
+    ['С курицей и соусом ранч','4700 тг'],
+  ]},
+  { id:'soups', label:'Супы', items:[
+    ['Кукси','2550 тг'],
+    ['Крем-суп из цветной капусты с угрем','3900 тг'],
+    ['Бульон с яичной лапшей и курицей','1200 тг'],
+    ['Том ям','4300 тг'],
+    ['Уха царская','2100 тг'],
+    ['Крем-суп чечевичный','1800 тг'],
+    ['Том кха с курицей','4350 тг'],
+    ['Морковно-кокосовый суп с яблоком','1600 тг'],
+    ['Мисо / Мисо широ','1300 / 2600 тг'],
+    ['Вонтон с креветками','2600 тг'],
+    ['Сливочный с угрем','2890 тг'],
+    ['Рамен с курицей / с говядиной / с морепродуктами','2700 / 3190 тг'],
+  ]},
+  { id:'salads', label:'Салаты', items:[
+    ['Нисуаз','3990 тг'],
+    ['Конина в имбирном соусе','3900 тг'],
+    ['Хрустящие баклажаны','2600 тг'],
+    ['Печеная свекла с творожным сыром','2500 тг'],
+    ['Цезарь с креветками / курицей','2990 / 2500 тг'],
+    ['Буррата с томатами','4100 тг'],
+    ['Страчателла с персиком и томатами','3300 тг'],
+    ['Кальмар и манго','3990 тг'],
+    ['С семгой и яйцом пашот','5350 тг'],
+    ['Родос','2500 тг'],
+    ['Гриль-салат с уткой / со стейком','2900 / 3200 тг'],
+    ['Курица и киноа','2500 тг'],
+  ]},
+  { id:'bread', label:'Хлеб', items:[
+    ['Хлебная корзина','700 тг'],
+    ['Порция хлеба','200 тг'],
+    ['Пана алио','1500 тг'],
+  ]},
+  { id:'starters', label:'Закуски', items:[
+    ['Тигровые креветки с томатом и соусом ремулад','3500 тг'],
+    ['Спринг-роллы с креветкой / с курицей','3490 / 2000 тг'],
+    ['Чилийские пирожки с бараниной / с говядиной / с уткой','2000 тг'],
+    ['Креветки динамит','3300 тг'],
+    ['Паштет куриный с еловыми шишками','1500 тг'],
+    ['Татаки из говядины с трюфельным майо','1880 тг'],
+    ['Татаки из тунца с кунжутным соусом и чука','3500 тг'],
+    ['Тартар из говядины / из лосося с угрем','1700 / 2100 тг'],
+    ['Мидии в чесночно-сливочном соусе','4500 тг'],
+    ['Вяленая свекла с пюре из корня сельдерея','1990 тг'],
+    ['Тигровые креветки темпура с манговым айоли','3600 тг'],
+    ['Кесадилья с курицей / с говядиной','2890 тг'],
+  ]},
+  { id:'snacks', label:'Снеки', items:[
+    ['Чечил жареный','1500 тг'],
+    ['Чесночные пивные креветки','3500 тг'],
+    ['Гренки чесночные','890 тг'],
+    ['Куриные крылья BBQ / Teriyaki / Sriracha / KFC','2550 тг'],
+    ['Бастурма','880 тг'],
+    ['Морское комбо','5500 тг'],
+    ['Бараньи семечки','3100 тг'],
+    ['Сырные палочки','1800 тг'],
+    ['Кольца темпура: кальмар / лук','1900 / 800 тг'],
+    ['Куриное комбо','3500 тг'],
+    ['Мойва фри','1990 тг'],
+    ['Сырные шарики с семгой / с халапеньо','2500 / 1900 тг'],
+    ['Куриные стрипсы','1500 тг'],
+  ]},
+  { id:'pasta', label:'Паста', items:[
+    ['Фетучини Альфредо','2800 тг'],
+    ['Болоньезе','2200 тг'],
+    ['Фетучини с ветчиной и грибами','2500 тг'],
+    ['Пенне арабьята с перцем чили','1800 тг'],
+    ['Карбонара','4000 тг'],
+    ['Нери с морепродуктами','5650 тг'],
+    ['Ризотто с курицей / с креветкой','3200 / 4400 тг'],
+    ['Фетучини с семгой, грибами и шпинатом','4000 тг'],
+    ['Равиоли с сыром / с семгой','2600 / 3500 тг'],
+  ]},
+  { id:'desserts', label:'Десерты', items:[
+    ['Чизкейк казахский','1900 тг'],
+    ['Чизкейк аликанте','3000 тг'],
+    ['Чизкейк фисташковый','1800 тг'],
+    ['Яблочный чизкейк','1900 тг'],
+    ['Малина с йогуртовым мусом','1600 тг'],
+    ['Фруктовая тарелка','6000 тг'],
+    ['Медовик','1900 тг'],
+    ['Мороженое (шарик)','700 тг'],
+    ['Восточная тарелка','5000 тг'],
+  ]},
+];
+
+const tabsEl = document.getElementById('menuTabs');
+const panelsEl = document.getElementById('menuPanels');
+
+MENU.forEach((cat, i) => {
+  const tab = document.createElement('button');
+  tab.className = 'tab-btn' + (i===0 ? ' active' : '');
+  tab.textContent = cat.label;
+  tab.onclick = () => selectTab(cat.id);
+  tab.dataset.id = cat.id;
+  tabsEl.appendChild(tab);
+
+  const panel = document.createElement('div');
+  panel.className = 'menu-panel' + (i===0 ? ' active' : '');
+  panel.id = 'panel-' + cat.id;
+  const grid = document.createElement('div');
+  grid.className = 'menu-grid';
+  cat.items.forEach(([name, price]) => {
+    const row = document.createElement('div');
+    row.className = 'menu-item';
+    row.innerHTML = `<span class="name">${name}</span><span class="leader"></span><span class="price">${price}</span>`;
+    grid.appendChild(row);
+  });
+  panel.appendChild(grid);
+  panelsEl.appendChild(panel);
+});
+
+function selectTab(id){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+}
+
+// ember particles
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const field = document.getElementById('emberField');
+  for (let i = 0; i < 26; i++) {
+    const p = document.createElement('div');
+    p.className = 'ember-particle';
+    const left = Math.random() * 100;
+    const duration = 6 + Math.random() * 6;
+    const delay = Math.random() * 8;
+    const drift = (Math.random() * 60 - 30) + 'px';
+    p.style.left = left + '%';
+    p.style.animationDuration = duration + 's';
+    p.style.animationDelay = delay + 's';
+    p.style.setProperty('--drift', drift);
+    field.appendChild(p);
+  }
+}
+</script>
+
+</body>
+</html>
